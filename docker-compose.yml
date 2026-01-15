@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+    container_name: secunda-dev-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app
+      - app_vendor:/app/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgis/postgis:15-3.3-alpine
+    container_name: secunda-dev-db
+    restart: always
+    environment:
+      POSTGRES_DB: organization
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./.docker/data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d organization"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  app_vendor:
