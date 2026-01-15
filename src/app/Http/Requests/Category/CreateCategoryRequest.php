@@ -4,6 +4,19 @@ namespace App\Http\Requests\Category;
 
 use App\Http\Requests\BaseFormRequest;
 
+/**
+ * @OA\Schema(
+ *     schema="CreateCategoryRequest",
+ *     required={"name"},
+ *     @OA\Property(
+ *         property="name",
+ *         type="string",
+ *         maxLength=255,
+ *         description="Category name",
+ *         example="Electronics"
+ *     )
+ * )
+ */
 class CreateCategoryRequest extends BaseFormRequest
 {
     /**
