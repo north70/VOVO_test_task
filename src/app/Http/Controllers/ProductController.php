@@ -11,7 +11,6 @@ use App\Http\Requests\Product\UpdateProductRequest;
 use App\Http\Resources\ProductResource;
 use App\Service\Contract\ProductServiceContract;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 /**
  * @OA\Tag(
@@ -19,10 +18,10 @@ use Illuminate\Http\Request;
  *     description="Product management endpoints"
  * )
  */
-class ProductController
+readonly class ProductController
 {
     public function __construct(
-        private readonly ProductServiceContract $productService
+        private ProductServiceContract $productService
     ) {
     }
 
@@ -254,7 +253,7 @@ class ProductController
      *     )
      * )
      */
-    public function show(Request $request, int $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $product = $this->productService->getProductById($id);
 
@@ -378,7 +377,7 @@ class ProductController
      *     )
      * )
      */
-    public function delete(Request $request, int $id): JsonResponse
+    public function delete(int $id): JsonResponse
     {
         $this->productService->deleteProduct($id);
 

@@ -19,7 +19,7 @@ class IndexProductRequest extends BaseFormRequest
             'q' => ['sometimes', 'string', 'max:255'],
             'price_from' => ['sometimes', 'numeric', 'min:0'],
             'price_to' => ['sometimes', 'numeric', 'min:0', 'gte:price_from'],
-            'category_id' => ['sometimes', 'integer', 'exists:categories,id'],
+            'category_id' => ['sometimes', 'integer'],
             'in_stock' => ['sometimes', 'boolean'],
             'rating_from' => ['sometimes', 'numeric', 'min:0', 'max:5'],
             'sort' => ['sometimes', 'string', Rule::in(ProductSortEnum::values())],

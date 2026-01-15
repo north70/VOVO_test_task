@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Tests;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Service\Contract\ProductServiceContract;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Pagination\Paginator;
 use Mockery;
 use Tests\UnitTestCase;
 
@@ -24,15 +26,20 @@ beforeEach(function () {
 // Tests for index() method
 test('GET /api/products: 200', function () {
     $products = collect([
-        new Product(['id' => 1, 'name' => 'Product 1', 'price' => 100, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.5, 'created_at' => now(), 'updated_at' => now()]),
-        new Product(['id' => 2, 'name' => 'Product 2', 'price' => 200, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.0, 'created_at' => now(), 'updated_at' => now()]),
-        new Product(['id' => 3, 'name' => 'Product 3', 'price' => 300, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.2, 'created_at' => now(), 'updated_at' => now()]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
     ]);
-    $paginator = \Illuminate\Pagination\LengthAwarePaginator::make(
+    $paginator = new Paginator(
         $products,
         count($products),
         15,
-        1
     );
 
     $this->productService->expects('getFilteredProducts')
@@ -60,16 +67,9 @@ test('GET /api/products: 200', function () {
 
 // Tests for create() method
 test('POST /api/products: 201', function () {
-    $product = new Product([
-        'id' => 1,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
+    $product = Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]);
 
     $this->productService->expects('createProduct')
         ->andReturn($product);
@@ -107,15 +107,10 @@ test('POST /api/products: 422', function () {
 // Tests for show() method
 test('GET /api/products/{id}: 200', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
+    $categoryID = fake()->randomDigit();
+    $product = Product::factory()->make([
         'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
-        'created_at' => now(),
-        'updated_at' => now(),
+        'category_id' => $categoryID,
     ]);
 
     $this->productService->expects('getProductById')
@@ -162,16 +157,9 @@ test('GET /api/products/{id}: 404', function () {
 // Tests for update() method
 test('PUT /api/products/{id}: 200', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
-        'id' => $id,
-        'name' => 'Updated Product',
-        'price' => 199.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.0,
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
+    $product = Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]);
 
     $this->productService->expects('updateProduct')
         ->andReturn($product);
@@ -218,19 +206,6 @@ test('PUT /api/products/{id}: 404', function () {
 
 test('PUT /api/products/{id}: 422', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
-        'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
-
-    $this->productService->expects('updateProduct')
-        ->andReturn($product);
 
     put(uri: '/api/products/' . $id, data: ['price' => 'invalid'])
         ->assertStatus(422);

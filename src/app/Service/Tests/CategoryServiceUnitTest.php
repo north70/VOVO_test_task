@@ -25,8 +25,8 @@ beforeEach(function () {
 
 test('CategoryService - getAllCategories: success', function () {
     $categories = new EloquentCollection([
-        new Category(['id' => 1, 'name' => 'Category 1']),
-        new Category(['id' => 2, 'name' => 'Category 2']),
+        Category::factory()->make(),
+        Category::factory()->make(),
     ]);
 
     $this->repository->expects('all')
@@ -50,9 +50,8 @@ test('CategoryService - getAllCategories: empty', function () {
 
 test('CategoryService - getCategoryById: success', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Test Category',
     ]);
 
     $this->repository->expects('find')
@@ -78,13 +77,10 @@ test('CategoryService - getCategoryById: not found', function () {
 test('CategoryService - createCategory: success', function () {
     $dto = new CreateCategoryDTO(name: 'Test Category');
 
-    $category = new Category([
-        'id' => 1,
-        'name' => $dto->name,
-    ]);
+    $category = Category::factory()->make();
 
     $this->repository->expects('existsByName')
-        ->withArgs([$dto->name, null])
+        ->withArgs([$dto->name])
         ->andReturn(false);
 
     $this->repository->expects('create')
@@ -100,7 +96,7 @@ test('CategoryService - createCategory: validation error - name exists', functio
     $dto = new CreateCategoryDTO(name: 'Test Category');
 
     $this->repository->expects('existsByName')
-        ->withArgs([$dto->name, null])
+        ->withArgs([$dto->name])
         ->andReturn(true);
 
     expect(fn () => $this->service->createCategory($dto))
@@ -109,9 +105,8 @@ test('CategoryService - createCategory: validation error - name exists', functio
 
 test('CategoryService - updateCategory: success', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Test Category',
     ]);
     $dto = new UpdateCategoryDTO(name: 'Updated Category');
 
@@ -151,9 +146,8 @@ test('CategoryService - updateCategory: not found', function () {
 
 test('CategoryService - updateCategory: validation error - name exists', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Test Category',
     ]);
     $dto = new UpdateCategoryDTO(name: 'Updated Category');
 
@@ -171,9 +165,8 @@ test('CategoryService - updateCategory: validation error - name exists', functio
 
 test('CategoryService - deleteCategory: success', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Test Category',
     ]);
 
     $this->repository->expects('find')

@@ -25,16 +25,16 @@ beforeEach(function () {
 // Tests for index() method
 test('GET /api/categories: 200', function () {
     $categories = new EloquentCollection([
-        new Category(['id' => 1, 'name' => 'Category 1', 'created_at' => now(), 'updated_at' => now()]),
-        new Category(['id' => 2, 'name' => 'Category 2', 'created_at' => now(), 'updated_at' => now()]),
-        new Category(['id' => 3, 'name' => 'Category 3', 'created_at' => now(), 'updated_at' => now()]),
+        Category::factory()->make(),
+        Category::factory()->make(),
+        Category::factory()->make(),
     ]);
 
     $this->categoryService->expects('getAllCategories')
         ->andReturn($categories);
 
     $expectedJson = [
-        'data' => $categories->map(fn (Category $category) => [
+        'data' => $categories->map(fn(Category $category) => [
             'id' => $category->id,
             'name' => $category->name,
             'created_at' => $category->created_at?->toIso8601String(),
@@ -59,12 +59,7 @@ test('GET /api/categories: 200', function () {
 
 // Tests for create() method
 test('POST /api/categories: 201', function () {
-    $category = new Category([
-        'id' => 1,
-        'name' => 'Test Category',
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
+    $category = Category::factory()->make();
 
     $this->categoryService->expects('createCategory')
         ->andReturn($category);
@@ -94,11 +89,8 @@ test('POST /api/categories: 422', function () {
 // Tests for show() method
 test('GET /api/categories/{id}: 200', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Test Category',
-        'created_at' => now(),
-        'updated_at' => now(),
     ]);
 
     $this->categoryService->expects('getCategoryById')
@@ -111,6 +103,8 @@ test('GET /api/categories/{id}: 200', function () {
             'data' => [
                 'id' => $id,
                 'name' => $category->name,
+                'created_at' => $category->created_at?->toIso8601String(),
+                'updated_at' => $category->updated_at?->toIso8601String(),
             ]
         ])
         ->assertJsonStructure([
@@ -137,11 +131,8 @@ test('GET /api/categories/{id}: 404', function () {
 // Tests for update() method
 test('PUT /api/categories/{id}: 200', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
+    $category = Category::factory()->make([
         'id' => $id,
-        'name' => 'Updated Category',
-        'created_at' => now(),
-        'updated_at' => now(),
     ]);
 
     $this->categoryService->expects('updateCategory')
@@ -181,15 +172,6 @@ test('PUT /api/categories/{id}: 404', function () {
 
 test('PUT /api/categories/{id}: 422', function () {
     $id = fake()->randomDigit();
-    $category = new Category([
-        'id' => $id,
-        'name' => 'Test Category',
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
-
-    $this->categoryService->expects('updateCategory')
-        ->andReturn($category);
 
     put(uri: '/api/categories/' . $id, data: [])
         ->assertStatus(422);

@@ -120,7 +120,7 @@ readonly class CategoryController
      *     )
      * )
      */
-    public function show(Request $request, int $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $category = $this->categoryService->getCategoryById($id);
 

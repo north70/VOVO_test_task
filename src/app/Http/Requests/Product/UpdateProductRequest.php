@@ -55,11 +55,11 @@ class UpdateProductRequest extends BaseFormRequest
     public function rules(): array
     {
         $productId = $this->route('id');
-        
+
         return [
-            'name' => ['sometimes', 'string', 'max:255', Rule::unique('products', 'name')->ignore($productId)],
+            'name' => ['sometimes', 'string', 'max:255'],
             'price' => ['sometimes', 'numeric', 'min:0'],
-            'category_id' => ['sometimes', 'integer', 'exists:categories,id'],
+            'category_id' => ['sometimes', 'integer'],
             'in_stock' => ['sometimes', 'boolean'],
             'rating' => ['sometimes', 'numeric', 'min:0', 'max:5'],
         ];

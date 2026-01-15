@@ -11,6 +11,7 @@ use App\Service\ProductService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Validation\ValidationException;
 use Mockery;
 use Tests\UnitTestCase;
@@ -27,8 +28,12 @@ beforeEach(function () {
 
 test('ProductService - getAllProducts: success', function () {
     $products = new EloquentCollection([
-        new Product(['id' => 1, 'name' => 'Product 1', 'price' => 100, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.5]),
-        new Product(['id' => 2, 'name' => 'Product 2', 'price' => 200, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.0]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
     ]);
 
     $this->repository->expects('all')
@@ -52,14 +57,17 @@ test('ProductService - getFilteredProducts: success', function () {
     );
 
     $products = collect([
-        new Product(['id' => 1, 'name' => 'Product 1', 'price' => 100, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.5]),
-        new Product(['id' => 2, 'name' => 'Product 2', 'price' => 200, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.0]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
+        Product::factory()->make([
+            'category_id' => fake()->randomDigit(),
+        ]),
     ]);
-    $paginator = \Illuminate\Pagination\LengthAwarePaginator::make(
+    $paginator = new Paginator(
         $products,
         count($products),
         15,
-        1
     );
 
     $this->repository->expects('getFiltered')
@@ -68,18 +76,14 @@ test('ProductService - getFilteredProducts: success', function () {
 
     $result = $this->service->getFilteredProducts($dto);
 
-    expect($result)->toBeInstanceOf(LengthAwarePaginator::class)->toEqual($paginator);
+    expect($result)->toBeInstanceOf(Paginator::class)->toEqual($paginator);
 });
 
 test('ProductService - getProductById: success', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
+    $product = Product::factory()->make([
         'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
+        'category_id' => fake()->randomDigit(),
     ]);
 
     $this->repository->expects('find')
@@ -121,7 +125,7 @@ test('ProductService - createProduct: success', function () {
     ]);
 
     $this->repository->expects('existsByName')
-        ->withArgs([$dto->name, null])
+        ->withArgs([$dto->name])
         ->andReturn(false);
 
     $this->repository->expects('create')
@@ -143,7 +147,7 @@ test('ProductService - createProduct: validation error - name exists', function 
     );
 
     $this->repository->expects('existsByName')
-        ->withArgs([$dto->name, null])
+        ->withArgs([$dto->name])
         ->andReturn(true);
 
     expect(fn () => $this->service->createProduct($dto))
@@ -152,13 +156,8 @@ test('ProductService - createProduct: validation error - name exists', function 
 
 test('ProductService - updateProduct: success', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
-        'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
+    $product = Product::factory()->make([
+        'category_id' => fake()->randomDigit(),
     ]);
     $dto = new UpdateProductDTO(
         name: 'Updated Product',
@@ -208,13 +207,9 @@ test('ProductService - updateProduct: not found', function () {
 
 test('ProductService - updateProduct: validation error - name exists', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
+    $product = Product::factory()->make([
+        'category_id' => fake()->randomDigit(),
         'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
     ]);
     $dto = new UpdateProductDTO(name: 'Updated Product');
 
@@ -232,13 +227,9 @@ test('ProductService - updateProduct: validation error - name exists', function 
 
 test('ProductService - updateProduct: empty data returns original product', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
+    $product = Product::factory()->make([
+        'category_id' => fake()->randomDigit(),
         'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
     ]);
     $dto = new UpdateProductDTO();
 
@@ -253,13 +244,9 @@ test('ProductService - updateProduct: empty data returns original product', func
 
 test('ProductService - deleteProduct: success', function () {
     $id = fake()->randomDigit();
-    $product = new Product([
+    $product = Product::factory()->make([
+        'category_id' => fake()->randomDigit(),
         'id' => $id,
-        'name' => 'Test Product',
-        'price' => 99.99,
-        'category_id' => 1,
-        'in_stock' => true,
-        'rating' => 4.5,
     ]);
 
     $this->repository->expects('find')
@@ -272,7 +259,7 @@ test('ProductService - deleteProduct: success', function () {
 
     $result = $this->service->deleteProduct($id);
 
-    expect($result)->toBe(true);
+    expect($result)->toBeTrue();
 });
 
 test('ProductService - deleteProduct: not found', function () {
