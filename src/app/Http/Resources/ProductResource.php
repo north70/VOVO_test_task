@@ -80,8 +80,8 @@ class ProductResource extends JsonResource
             'name' => $this->name,
             'price' => (float) $this->price,
             'category_id' => $this->category_id,
-            'in_stock' => (bool) $this->in_stock,
-            'rating' => (float) $this->rating,
+            'in_stock' => $this->in_stock,
+            'rating' => $this->rating,
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

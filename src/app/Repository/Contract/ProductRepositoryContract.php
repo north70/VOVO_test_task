@@ -2,7 +2,9 @@
 
 namespace App\Repository\Contract;
 
+use App\DTO\Product\IndexProductDTO;
 use App\Models\Product;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 interface ProductRepositoryContract
@@ -13,6 +15,14 @@ interface ProductRepositoryContract
      * @return Collection
      */
     public function all(): Collection;
+
+    /**
+     * Get products with filters, sorting and pagination
+     *
+     * @param IndexProductDTO $dto
+     * @return LengthAwarePaginator
+     */
+    public function getFiltered(IndexProductDTO $dto): LengthAwarePaginator;
 
     /**
      * Find product by ID

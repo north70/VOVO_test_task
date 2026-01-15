@@ -3,10 +3,12 @@
 namespace App\Service;
 
 use App\DTO\Product\CreateProductDTO;
+use App\DTO\Product\IndexProductDTO;
 use App\DTO\Product\UpdateProductDTO;
 use App\Models\Product;
 use App\Repository\Contract\ProductRepositoryContract;
 use App\Service\Contract\ProductServiceContract;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Validation\ValidationException;
@@ -26,6 +28,17 @@ class ProductService implements ProductServiceContract
     public function getAllProducts(): Collection
     {
         return $this->repository->all();
+    }
+
+    /**
+     * Get products with filters, sorting and pagination
+     *
+     * @param IndexProductDTO $dto
+     * @return LengthAwarePaginator
+     */
+    public function getFilteredProducts(IndexProductDTO $dto): LengthAwarePaginator
+    {
+        return $this->repository->getFiltered($dto);
     }
 
     /**
