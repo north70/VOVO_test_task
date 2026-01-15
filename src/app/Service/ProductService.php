@@ -8,9 +8,9 @@ use App\DTO\Product\UpdateProductDTO;
 use App\Models\Product;
 use App\Repository\Contract\ProductRepositoryContract;
 use App\Service\Contract\ProductServiceContract;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Validation\ValidationException;
 
 class ProductService implements ProductServiceContract
@@ -34,9 +34,9 @@ class ProductService implements ProductServiceContract
      * Get products with filters, sorting and pagination
      *
      * @param IndexProductDTO $dto
-     * @return LengthAwarePaginator
+     * @return Paginator
      */
-    public function getFilteredProducts(IndexProductDTO $dto): LengthAwarePaginator
+    public function getFilteredProducts(IndexProductDTO $dto): Paginator
     {
         return $this->repository->getFiltered($dto);
     }
@@ -51,11 +51,11 @@ class ProductService implements ProductServiceContract
     public function getProductById(int $id): Product
     {
         $product = $this->repository->find($id);
-        
+
         if (!$product) {
             throw new ModelNotFoundException("Product with ID {$id} not found");
         }
-        
+
         return $product;
     }
 
@@ -73,7 +73,7 @@ class ProductService implements ProductServiceContract
                 'name' => 'The product name has already been taken.',
             ]);
         }
-        
+
         return $this->repository->create($dto->toArray());
     }
 
@@ -89,19 +89,19 @@ class ProductService implements ProductServiceContract
     public function updateProduct(int $id, UpdateProductDTO $dto): Product
     {
         $product = $this->getProductById($id);
-        
+
         if ($dto->name !== null && $this->repository->existsByName($dto->name, $id)) {
             throw ValidationException::withMessages([
                 'name' => 'The product name has already been taken.',
             ]);
         }
-        
+
         $data = $dto->toArray();
-        
+
         if (empty($data)) {
             return $product;
         }
-        
+
         return $this->repository->update($product, $data);
     }
 

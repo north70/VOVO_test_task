@@ -24,9 +24,9 @@ beforeEach(function () {
 // Tests for index() method
 test('GET /api/products: 200', function () {
     $products = collect([
-        Product::factory()->make(['id' => 1]),
-        Product::factory()->make(['id' => 2]),
-        Product::factory()->make(['id' => 3]),
+        new Product(['id' => 1, 'name' => 'Product 1', 'price' => 100, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.5, 'created_at' => now(), 'updated_at' => now()]),
+        new Product(['id' => 2, 'name' => 'Product 2', 'price' => 200, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.0, 'created_at' => now(), 'updated_at' => now()]),
+        new Product(['id' => 3, 'name' => 'Product 3', 'price' => 300, 'category_id' => 1, 'in_stock' => true, 'rating' => 4.2, 'created_at' => now(), 'updated_at' => now()]),
     ]);
     $paginator = \Illuminate\Pagination\LengthAwarePaginator::make(
         $products,

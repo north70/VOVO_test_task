@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\DTO\Product\CreateProductDTO;
 use App\DTO\Product\IndexProductDTO;
 use App\DTO\Product\UpdateProductDTO;
-use App\Enums\ProductSortEnum;
 use App\Http\Requests\Product\CreateProductRequest;
 use App\Http\Requests\Product\IndexProductRequest;
 use App\Http\Requests\Product\UpdateProductRequest;
@@ -20,10 +19,10 @@ use Illuminate\Http\Request;
  *     description="Product management endpoints"
  * )
  */
-readonly class ProductController
+class ProductController
 {
     public function __construct(
-        private ProductServiceContract $productService
+        private readonly ProductServiceContract $productService
     ) {
     }
 

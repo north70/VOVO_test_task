@@ -6,8 +6,8 @@ use App\DTO\Product\IndexProductDTO;
 use App\Enums\ProductSortEnum;
 use App\Models\Product;
 use App\Repository\Contract\ProductRepositoryContract;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\Paginator;
 
 class ProductRepository implements ProductRepositoryContract
 {
@@ -25,9 +25,9 @@ class ProductRepository implements ProductRepositoryContract
      * Get products with filters, sorting and pagination
      *
      * @param IndexProductDTO $dto
-     * @return LengthAwarePaginator
+     * @return Paginator
      */
-    public function getFiltered(IndexProductDTO $dto): LengthAwarePaginator
+    public function getFiltered(IndexProductDTO $dto): Paginator
     {
         $query = Product::query();
 
@@ -78,7 +78,7 @@ class ProductRepository implements ProductRepositoryContract
                 break;
         }
 
-        return $query->paginate($dto->perPage);
+        return $query->simplePaginate($dto->perPage);
     }
 
     /**
@@ -137,11 +137,11 @@ class ProductRepository implements ProductRepositoryContract
     public function existsByName(string $name, ?int $excludeId = null): bool
     {
         $query = Product::where('name', $name);
-        
+
         if ($excludeId !== null) {
             $query->where('id', '!=', $excludeId);
         }
-        
+
         return $query->exists();
     }
 }

@@ -38,11 +38,11 @@ class CategoryService implements CategoryServiceContract
     public function getCategoryById(int $id): Category
     {
         $category = $this->repository->find($id);
-        
+
         if (!$category) {
             throw new ModelNotFoundException("Category with ID {$id} not found");
         }
-        
+
         return $category;
     }
 
@@ -55,12 +55,13 @@ class CategoryService implements CategoryServiceContract
      */
     public function createCategory(CreateCategoryDTO $dto): Category
     {
-        if ($this->repository->existsByName($dto->name)) {
+        $existsCategoryByName = $this->repository->existsByName($dto->name);
+        if ($existsCategoryByName) {
             throw ValidationException::withMessages([
                 'name' => 'The category name has already been taken.',
             ]);
         }
-        
+
         return $this->repository->create($dto->toArray());
     }
 
@@ -76,13 +77,13 @@ class CategoryService implements CategoryServiceContract
     public function updateCategory(int $id, UpdateCategoryDTO $dto): Category
     {
         $category = $this->getCategoryById($id);
-        
+
         if ($this->repository->existsByName($dto->name, $id)) {
             throw ValidationException::withMessages([
                 'name' => 'The category name has already been taken.',
             ]);
         }
-        
+
         return $this->repository->update($category, $dto->toArray());
     }
 

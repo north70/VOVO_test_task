@@ -17,10 +17,10 @@ use Illuminate\Http\Request;
  *     description="Category management endpoints"
  * )
  */
-class CategoryController
+readonly class CategoryController
 {
     public function __construct(
-        private readonly CategoryServiceContract $categoryService
+        private CategoryServiceContract $categoryService
     ) {
     }
 
