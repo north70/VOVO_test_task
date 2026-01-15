@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Product>
+ * @extends Factory<\App\Models\Product>
  */
 class ProductFactory extends Factory
 {
@@ -17,7 +18,11 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => $this->faker->word(),
+            'price' => $this->faker->randomFloat(2, 100, 50000),
+            'category_id' => Category::factory(),
+            'in_stock' => $this->faker->boolean(80),
+            'rating' => $this->faker->randomFloat(2, 0, 5),
         ];
     }
 }
