@@ -35,4 +35,14 @@ class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
     use HasFactory;
+
+    protected $table = 'products';
+
+    protected $fillable = [
+        'name',
+        'price',
+        'category_id',
+        'in_stock',
+        'rating',
+    ];
 }

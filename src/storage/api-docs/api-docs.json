@@ -1,0 +1,28 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "REST API Example",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/rest/example": {
+            "get": {
+                "tags": [
+                    "Example"
+                ],
+                "operationId": "1a3d0544ed60b0ea595a040818c005ae",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Example",
+            "description": "Example"
+        }
+    ]
+}

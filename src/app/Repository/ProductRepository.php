@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Repository;
+
+use App\Models\Product;
+use App\Repository\Contract\ProductRepositoryContract;
+use Illuminate\Database\Eloquent\Collection;
+
+class ProductRepository implements ProductRepositoryContract
+{
+    /**
+     * Get all products
+     *
+     * @return Collection
+     */
+    public function all(): Collection
+    {
+        return Product::all();
+    }
+
+    /**
+     * Find product by ID
+     *
+     * @param int $id
+     * @return Product|null
+     */
+    public function find(int $id): ?Product
+    {
+        return Product::find($id);
+    }
+
+    /**
+     * Create a new product
+     *
+     * @param array $data
+     * @return Product
+     */
+    public function create(array $data): Product
+    {
+        return Product::create($data);
+    }
+
+    /**
+     * Update product
+     *
+     * @param Product $product
+     * @param array $data
+     * @return Product
+     */
+    public function update(Product $product, array $data): Product
+    {
+        $product->update($data);
+        return $product->fresh();
+    }
+
+    /**
+     * Delete product
+     *
+     * @param Product $product
+     * @return bool
+     */
+    public function delete(Product $product): bool
+    {
+        return $product->delete();
+    }
+
+    /**
+     * Check if product with given name exists (optionally excluding an ID)
+     *
+     * @param string $name
+     * @param int|null $excludeId
+     * @return bool
+     */
+    public function existsByName(string $name, ?int $excludeId = null): bool
+    {
+        $query = Product::where('name', $name);
+        
+        if ($excludeId !== null) {
+            $query->where('id', '!=', $excludeId);
+        }
+        
+        return $query->exists();
+    }
+}
+
