@@ -4,7 +4,6 @@ namespace App\Http\Requests\Product;
 
 use App\Http\Requests\BaseFormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Validation\Rule;
 
 /**
  * @OA\Schema(

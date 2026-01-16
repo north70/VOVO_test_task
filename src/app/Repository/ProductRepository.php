@@ -32,8 +32,8 @@ class ProductRepository implements ProductRepositoryContract
         $query = Product::query();
 
         // Search by name
-        if ($dto->searchQuery !== null && !empty($dto->searchQuery)) {
-            $query->where('name', 'LIKE', '%' . $dto->searchQuery . '%');
+        if (!empty($dto->searchQuery)) {
+            $query->where('name', 'ILIKE', '%' . $dto->searchQuery . '%');
         }
 
         // Price filters
@@ -62,19 +62,19 @@ class ProductRepository implements ProductRepositoryContract
         // Sorting
         switch ($dto->sort) {
             case ProductSortEnum::PRICE_ASC:
-                $query->orderBy('price', 'asc');
+                $query->orderBy('price');
                 break;
             case ProductSortEnum::PRICE_DESC:
-                $query->orderBy('price', 'desc');
+                $query->orderByDesc('price');
                 break;
             case ProductSortEnum::RATING_DESC:
-                $query->orderBy('rating', 'desc');
+                $query->orderByDesc('rating');
                 break;
             case ProductSortEnum::NEWEST:
-                $query->orderBy('created_at', 'desc');
+                $query->orderByDesc('created_at');
                 break;
             default:
-                $query->orderBy('id', 'asc');
+                $query->orderBy('id');
                 break;
         }
 

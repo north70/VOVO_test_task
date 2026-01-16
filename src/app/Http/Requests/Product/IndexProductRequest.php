@@ -4,6 +4,7 @@ namespace App\Http\Requests\Product;
 
 use App\Enums\ProductSortEnum;
 use App\Http\Requests\BaseFormRequest;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
 
 class IndexProductRequest extends BaseFormRequest
@@ -11,14 +12,14 @@ class IndexProductRequest extends BaseFormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
             'q' => ['sometimes', 'string', 'max:255'],
             'price_from' => ['sometimes', 'numeric', 'min:0'],
-            'price_to' => ['sometimes', 'numeric', 'min:0', 'gte:price_from'],
+            'price_to' => ['sometimes', 'numeric', 'min:0', Rule::when(request()->has('price_from'), ['gte:price_from'])],
             'category_id' => ['sometimes', 'integer'],
             'in_stock' => ['sometimes', 'boolean'],
             'rating_from' => ['sometimes', 'numeric', 'min:0', 'max:5'],

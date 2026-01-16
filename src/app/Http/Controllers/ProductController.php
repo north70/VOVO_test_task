@@ -64,7 +64,11 @@ readonly class ProductController
      *         in="query",
      *         description="Filter by availability (true/false)",
      *         required=false,
-     *         @OA\Schema(type="boolean", example=true)
+     *         @OA\Schema(
+     *              type="integer",
+     *              enum={0, 1},
+     *              example=0
+     *          )
      *     ),
      *     @OA\Parameter(
      *         name="rating_from",
@@ -261,44 +265,6 @@ readonly class ProductController
     }
 
     /**
-     * @OA\Put(
-     *     path="/products/{id}",
-     *     operationId="updateProduct",
-     *     summary="Update product",
-     *     tags={"Products"},
-     *     @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         required=true,
-     *         description="Product ID",
-     *         @OA\Schema(type="integer", example=1)
-     *     ),
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(ref="#/components/schemas/UpdateProductRequest")
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="Product updated successfully",
-     *         @OA\JsonContent(
-     *             type="object",
-     *             @OA\Property(
-     *                 property="data",
-     *                 ref="#/components/schemas/ProductResource"
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=404,
-     *         description="Product not found",
-     *         @OA\JsonContent(ref="#/components/schemas/NotFoundResponse")
-     *     ),
-     *     @OA\Response(
-     *         response=422,
-     *         description="Validation error",
-     *         @OA\JsonContent(ref="#/components/schemas/ValidationErrorResponse")
-     *     )
-     * )
      *
      * @OA\Patch(
      *     path="/products/{id}",
