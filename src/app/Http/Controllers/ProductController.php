@@ -219,7 +219,7 @@ readonly class ProductController
         );
         $product = $this->productService->createProduct($dto);
 
-        return (new ProductResource($product))->response()->setStatusCode(201);
+        return ProductResource::make($product)->response()->setStatusCode(201);
     }
 
     /**
@@ -257,7 +257,7 @@ readonly class ProductController
     {
         $product = $this->productService->getProductById($id);
 
-        return (new ProductResource($product))->response();
+        return ProductResource::make($product)->response();
     }
 
     /**
@@ -350,7 +350,7 @@ readonly class ProductController
         );
         $product = $this->productService->updateProduct($id, $dto);
 
-        return (new ProductResource($product))->response();
+        return ProductResource::make($product)->response();
     }
 
     /**

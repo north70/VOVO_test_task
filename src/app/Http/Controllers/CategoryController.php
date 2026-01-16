@@ -86,7 +86,7 @@ readonly class CategoryController
         );
         $category = $this->categoryService->createCategory($dto);
 
-        return (new CategoryResource($category))->response()->setStatusCode(201);
+        return CategoryResource::make($category)->response()->setStatusCode(201);
     }
 
     /**
@@ -124,7 +124,7 @@ readonly class CategoryController
     {
         $category = $this->categoryService->getCategoryById($id);
 
-        return (new CategoryResource($category))->response();
+        return CategoryResource::make($category)->response();
     }
 
     /**
@@ -213,7 +213,7 @@ readonly class CategoryController
         );
         $category = $this->categoryService->updateCategory($id, $dto);
 
-        return (new CategoryResource($category))->response();
+        return CategoryResource::make($category)->response();
     }
 
     /**
